@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrevista Atención al Cliente - Xpress Internacional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #dc143c 0%, #b71c1c 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .block {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .block.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .block-title {
+            color: #dc143c;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #dc143c;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .question-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input[type="text"], input[type="number"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #dc143c;
+            box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #e9ecef;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .radio-item {
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-item:hover {
+            background: #e9ecef;
+        }
+
+        .radio-item input[type="radio"] {
+            display: none;
+        }
+
+        .radio-item input[type="radio"]:checked + label {
+            background: #dc143c;
+            color: white;
+        }
+
+        .radio-item label {
+            cursor: pointer;
+            display: block;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .table-input {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .table-input th, .table-input td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .table-input th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #dc143c;
+        }
+
+        .table-input input {
+            border: 1px solid #e0e0e0;
+            padding: 8px;
+            border-radius: 4px;
+            width: 100%;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #dc143c;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #b71c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #dc143c 0%, #ff6b6b 100%);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .block-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc143c;
+        }
+
+        .scale-selector {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            gap: 5px;
+        }
+
+        .scale-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .scale-item:hover {
+            background: #e9ecef;
+        }
+
+        .scale-item.selected {
+            background: #dc143c;
+            color: white;
+        }
+
+        .completion-summary {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .summary-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .success-message {
+            display: none;
+            background: #218838;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .block {
+                padding: 20px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .scale-selector {
+                flex-wrap: wrap;
+            }
+            
+            .scale-item {
+                min-width: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Xpress Internacional</div>
+        <div class="subtitle">Entrevista - Área de Atención al Cliente</div>
+    </div>
+
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Bloque 0: Información del Entrevistado -->
+        <div class="block active" id="block0">
+            <div class="block-title">Información del Entrevistado</div>
+            
+            <div class="question">
+                <div class="input-group">
+                    <label class="question-title">Nombre:</label>
+                    <input type="text" id="nombre" placeholder="Ingresa tu nombre completo">
+                </div>
+                
+                <div class="input-group">
+                    <label class="question-title">Puesto:</label>
+                    <input type="text" id="puesto" placeholder="Ingresa tu puesto actual">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 1: Mapeo de Operaciones Actuales -->
+        <div class="block" id="block1">
+            <div class="block-title">BLOQUE 1: Mapeo de Operaciones Actuales</div>
+            <div class="block-info">Tiempo estimado: 15-20 minutos</div>
+
+            <div class="question">
+                <div class="question-title">1.1 Flujo de Atención</div>
+                <div class="question-subtitle">Describe paso a paso cómo atiendes una consulta típica (ej: seguimiento de envío, cambio de dirección)</div>
+                <textarea id="flujo_atencion" placeholder="Describe el proceso paso a paso..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">Información faltante durante la atención:</div>
+                <textarea id="info_faltante" placeholder="¿Qué información te falta frecuentemente?"></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">¿Cómo registras lo acordado con el cliente?</div>
+                <textarea id="registro_acordado" placeholder="Describe tu proceso de registro..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">¿Quiénes más intervienen en la solución?</div>
+                <textarea id="otros_intervinientes" placeholder="Menciona otros departamentos o personas..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">1.2 Canales y Carga de Trabajo</div>
+                <div class="question-subtitle">¿Qué canales usas y qué porcentaje de tu tiempo ocupa cada uno?</div>
+                
+                <table class="table-input">
+                    <thead>
+                        <tr>
+                            <th>Canal</th>
+                            <th>% Tiempo</th>
+                            <th>Volumen diario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>WhatsApp</td>
+                            <td><input type="number" id="whatsapp_tiempo" placeholder="%" max="100"></td>
+                            <td><input type="number" id="whatsapp_volumen" placeholder="Consultas"></td>
+                        </tr>
+                        <tr>
+                            <td>Teléfono</td>
+                            <td><input type="number" id="telefono_tiempo" placeholder="%" max="100"></td>
+                            <td><input type="number" id="telefono_volumen" placeholder="Llamadas"></td>
+                        </tr>
+                        <tr>
+                            <td>Email</td>
+                            <td><input type="number" id="email_tiempo" placeholder="%" max="100"></td>
+                            <td><input type="number" id="email_volumen" placeholder="Correos"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" id="otro_canal" placeholder="Otro canal"></td>
+                            <td><input type="number" id="otro_tiempo" placeholder="%" max="100"></td>
+                            <td><input type="number" id="otro_volumen" placeholder="Cantidad"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bloque 2: Herramientas y Dolores Críticos -->
+        <div class="block" id="block2">
+            <div class="block-title">BLOQUE 2: Herramientas y Dolores Críticos</div>
+            <div class="block-info">Tiempo estimado: 20-25 minutos</div>
+
+            <div class="question">
+                <div class="question-title">2.1 Uso de WhatsApp</div>
+                <div class="question-subtitle">¿Qué limitaciones prácticas experimentas al usar WhatsApp para atención a clientes?</div>
+                <textarea id="limitaciones_whatsapp" placeholder="Describe las limitaciones que enfrentas..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">¿Cómo gestionas consultas fuera de horario laboral?</div>
+                <textarea id="fuera_horario" placeholder="Describe tu proceso..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">¿Has tenido problemas con pérdida de historiales?</div>
+                <textarea id="perdida_historiales" placeholder="Comparte tu experiencia..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">¿Cómo coordinas cuando varios asesores atienden al mismo cliente?</div>
+                <textarea id="coordinacion_asesores" placeholder="Describe el proceso de coordinación..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">2.2 Uso de Excel</div>
+                <div class="question-subtitle">¿Para qué actividades específicas utilizas Excel en tu día?</div>
+                <textarea id="uso_excel" placeholder="Describe las actividades donde usas Excel..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">¿Qué tipo de información registras manualmente?</div>
+                <textarea id="registro_manual" placeholder="Describe la información que registras..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">¿Cuánto tiempo dedicas a trasladar datos entre WhatsApp y Excel?</div>
+                <select id="tiempo_traslado">
+                    <option value="">Selecciona una opción</option>
+                    <option value="menos_30min">Menos de 30 minutos al día</option>
+                    <option value="30_60min">30-60 minutos al día</option>
+                    <option value="1_2horas">1-2 horas al día</option>
+                    <option value="mas_2horas">Más de 2 horas al día</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <div class="question-title">¿Has detectado inconsistencias por errores en registros?</div>
+                <textarea id="inconsistencias" placeholder="Describe los errores más comunes..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">2.3 Frustraciones Operativas</div>
+                <div class="question-subtitle">¿Qué 3 aspectos de tu trabajo actual te generan mayor ineficiencia?</div>
+                
+                <div class="input-group">
+                    <label>Frustración #1:</label>
+                    <textarea id="frustracion1" placeholder="Describe la primera frustración..."></textarea>
+                    <label>Impacto en la experiencia del cliente:</label>
+                    <textarea id="impacto1" placeholder="¿Cómo afecta al cliente?"></textarea>
+                    <label>Tiempo estimado que podrías ahorrar:</label>
+                    <input type="text" id="tiempo1" placeholder="Ej: 45 min/día">
+                </div>
+
+                <div class="input-group">
+                    <label>Frustración #2:</label>
+                    <textarea id="frustracion2" placeholder="Describe la segunda frustración..."></textarea>
+                    <label>Impacto en la experiencia del cliente:</label>
+                    <textarea id="impacto2" placeholder="¿Cómo afecta al cliente?"></textarea>
+                    <label>Tiempo estimado que podrías ahorrar:</label>
+                    <input type="text" id="tiempo2" placeholder="Ej: 30 min/día">
+                </div>
+
+                <div class="input-group">
+                    <label>Frustración #3:</label>
+                    <textarea id="frustracion3" placeholder="Describe la tercera frustración..."></textarea>
+                    <label>Impacto en la experiencia del cliente:</label>
+                    <textarea id="impacto3" placeholder="¿Cómo afecta al cliente?"></textarea>
+                    <label>Tiempo estimado que podrías ahorrar:</label>
+                    <input type="text" id="tiempo3" placeholder="Ej: 20 min/día">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 3: Necesidades de Visibilidad y Control -->
+        <div class="block" id="block3">
+            <div class="block-title">BLOQUE 3: Necesidades de Visibilidad y Control</div>
+            <div class="block-info">Tiempo estimado: 15 minutos</div>
+
+            <div class="question">
+                <div class="question-title">3.1 Información Crítica Faltante</div>
+                <div class="question-subtitle">¿Qué datos sobre clientes o procesos te ayudarían a trabajar mejor?</div>
+                
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="historial_completo">
+                        <label for="historial_completo">Historial completo de interacciones</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="estado_envios">
+                        <label for="estado_envios">Estado de envíos en tiempo real</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="tiempos_respuesta">
+                        <label for="tiempos_respuesta">Tiempos de respuesta por asesor</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="alertas_clientes">
+                        <label for="alertas_clientes">Alertas de clientes insatisfechos</label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Otro (especifica):</label>
+                    <input type="text" id="otro_dato" placeholder="Describe otro tipo de información útil...">
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">3.2 Monitoreo Ideal</div>
+                <div class="question-subtitle">¿Qué funcionalidades de control serían más valiosas para tu equipo? (Ordena por prioridad)</div>
+                
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="asignacion_auto">
+                        <label for="asignacion_auto">Asignación automática de conversaciones</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="recordatorios">
+                        <label for="recordatorios">Recordatorios de seguimientos pendientes</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="registro_auto">
+                        <label for="registro_auto">Registro automático de chats</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="reportes_productividad">
+                        <label for="reportes_productividad">Reportes de productividad</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="integracion_envios">
+                        <label for="integracion_envios">Integración con sistema de envíos</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 4: Oportunidades con IA y WhatsApp Business -->
+        <div class="block" id="block4">
+            <div class="block-title">BLOQUE 4: Oportunidades con IA y WhatsApp Business</div>
+            <div class="block-info">Tiempo estimado: 15 minutos</div>
+
+            <div class="question">
+                <div class="question-title">4.1 Automatización Ideal</div>
+                <div class="question-subtitle">¿Qué tipo de consultas repetitivas te gustaría que se atendieran automáticamente?</div>
+                <textarea id="automatizacion_ideal" placeholder="Describe las consultas que podrían automatizarse..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">4.2 Impacto Esperado</div>
+                <div class="question-subtitle">¿Cómo crees que cambiaría tu trabajo con estas funcionalidades?</div>
+                
+                <table class="table-input">
+                    <thead>
+                        <tr>
+                            <th>Función</th>
+                            <th>Impacto esperado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Etiquetado de chats</td>
+                            <td>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" name="etiquetado" value="alto" id="etiquetado_alto">
+                                        <label for="etiquetado_alto">Alto</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="etiquetado" value="medio" id="etiquetado_medio">
+                                        <label for="etiquetado_medio">Medio</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="etiquetado" value="bajo" id="etiquetado_bajo">
+                                        <label for="etiquetado_bajo">Bajo</label>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Respuestas predefinidas</td>
+                            <td>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" name="respuestas" value="alto" id="respuestas_alto">
+                                        <label for="respuestas_alto">Alto</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="respuestas" value="medio" id="respuestas_medio">
+                                        <label for="respuestas_medio">Medio</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="respuestas" value="bajo" id="respuestas_bajo">
+                                        <label for="respuestas_bajo">Bajo</label>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Historial centralizado</td>
+                            <td>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" name="historial" value="alto" id="historial_alto">
+                                        <label for="historial_alto">Alto</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="historial" value="medio" id="historial_medio">
+                                        <label for="historial_medio">Medio</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="historial" value="bajo" id="historial_bajo">
+                                        <label for="historial_bajo">Bajo</label>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Límites de horario</td>
+                            <td>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" name="limites" value="alto" id="limites_alto">
+                                        <label for="limites_alto">Alto</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="limites" value="medio" id="limites_medio">
+                                        <label for="limites_medio">Medio</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="limites" value="bajo" id="limites_bajo">
+                                        <label for="limites_bajo">Bajo</label>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bloque 5: Factibilidad y Capacitación -->
+        <div class="block" id="block5">
+            <div class="block-title">BLOQUE 5: Factibilidad y Capacitación</div>
+            <div class="block-info">Tiempo estimado: 10 minutos</div>
+
+            <div class="question">
+                <div class="question-title">5.1 Adaptación a Cambios</div>
+                <div class="question-subtitle">Del 1 al 10, ¿qué tan cómodo/a te sientes adoptando nuevas herramientas digitales?</div>
+                
+                <div class="scale-selector">
+                    <div class="scale-item" data-value="1" onclick="selectScale(this, 'comodidad')">1<br><small>Muy incómodo/a</small></div>
+                    <div class="scale-item" data-value="2" onclick="selectScale(this, 'comodidad')">2</div>
+                    <div class="scale-item" data-value="3" onclick="selectScale(this, 'comodidad')">3</div>
+                    <div class="scale-item" data-value="4" onclick="selectScale(this, 'comodidad')">4</div>
+                    <div class="scale-item" data-value="5" onclick="selectScale(this, 'comodidad')">5<br><small>Neutral</small></div>
+                    <div class="scale-item" data-value="6" onclick="selectScale(this, 'comodidad')">6</div>
+                    <div class="scale-item" data-value="7" onclick="selectScale(this, 'comodidad')">7</div>
+                    <div class="scale-item" data-value="8" onclick="selectScale(this, 'comodidad')">8</div>
+                    <div class="scale-item" data-value="9" onclick="selectScale(this, 'comodidad')">9</div>
+                    <div class="scale-item" data-value="10" onclick="selectScale(this, 'comodidad')">10<br><small>Muy cómodo/a</small></div>
+                </div>
+                <input type="hidden" id="comodidad_valor">
+            </div>
+
+            <div class="question">
+                <div class="question-title">5.2 Estilo de Aprendizaje</div>
+                <div class="question-subtitle">¿Qué formato de capacitación prefieres?</div>
+                
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="videos_cortos">
+                        <label for="videos_cortos">Videos cortos prácticos</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="guias_visuales">
+                        <label for="guias_visuales">Guías visuales paso a paso</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="casos_reales">
+                        <label for="casos_reales">Sesiones con casos reales</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="acompanamiento">
+                        <label for="acompanamiento">Acompañamiento personalizado</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 6: Cierre Operativo -->
+        <div class="block" id="block6">
+            <div class="block-title">BLOQUE 6: Cierre Operativo</div>
+            <div class="block-info">Tiempo estimado: 5 minutos</div>
+
+            <div class="question">
+                <div class="question-title">6.1 Factor Crítico de Éxito</div>
+                <div class="question-subtitle">¿Qué condición es indispensable para que una nueva herramienta funcione en tu día a día?</div>
+                <textarea id="factor_critico" placeholder="Ej: 'Que cargue automáticamente los números de guía'"></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-title">6.2 Mensaje para Liderazgo</div>
+                <div class="question-subtitle">¿Qué debe entender la gerencia sobre las necesidades de tu área?</div>
+                <textarea id="mensaje_liderazgo" placeholder="Comparte tu mensaje para la gerencia..."></textarea>
+            </div>
+        </div>
+
+        <!-- Bloque Final: Resumen -->
+        <div class="block" id="blockFinal">
+            <div class="completion-summary">
+                <div class="summary-icon">✅</div>
+                <h2>¡Entrevista Completada!</h2>
+                <p>Gracias por tu tiempo y valiosa información. Tus respuestas nos ayudarán a mejorar las herramientas de atención al cliente en Xpress Internacional.</p>
+                <button class="btn btn-primary" onclick="generatePDFReport()" style="margin-top: 20px;">
+                    Descargar Respuestas PDF
+                </button>
+                <div class="success-message" id="successMessage">
+                    Envía tus resultados al área de Capacitación, ¡Exitosa jornada!
+                </div>
+                <button class="btn btn-secondary" onclick="restartSurvey()" style="margin-top: 10px;">
+                    🔄 Realizar Nueva Entrevista
+                </button>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="changeBlock(-1)">⬅ Anterior</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="changeBlock(1)">Siguiente ➡</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        let currentBlock = 0;
+        const totalBlocks = 7; // 0 a 6 + final
+        let responses = {};
+
+        function updateProgress() {
+            const progress = (currentBlock / totalBlocks) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showBlock(blockIndex) {
+            // Ocultar todos los bloques
+            const blocks = document.querySelectorAll('.block');
+            blocks.forEach(block => block.classList.remove('active'));
+            
+            // Mostrar el bloque actual
+            document.getElementById('block' + (blockIndex === totalBlocks ? 'Final' : blockIndex)).classList.add('active');
+            
+            // Actualizar botones de navegación
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (blockIndex === totalBlocks) {
+                // En el bloque final, ocultar navegación
+                document.querySelector('.navigation').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'none'; // Ocultar mensaje de éxito
+            } else {
+                document.querySelector('.navigation').style.display = 'flex';
+                prevBtn.style.display = blockIndex === 0 ? 'none' : 'block';
+                nextBtn.textContent = blockIndex === totalBlocks - 1 ? 'Finalizar ✅' : 'Siguiente ➡';
+            }
+            
+            updateProgress();
+        }
+
+        function changeBlock(direction) {
+            // Guardar respuestas del bloque actual
+            saveCurrentBlockResponses();
+            
+            // Validar campos obligatorios en ciertos bloques
+            if (direction === 1 && !validateCurrentBlock()) {
+                return;
+            }
+            
+            currentBlock += direction;
+            
+            if (currentBlock < 0) currentBlock = 0;
+            if (currentBlock > totalBlocks) currentBlock = totalBlocks;
+            
+            showBlock(currentBlock);
+        }
+
+        function validateCurrentBlock() {
+            if (currentBlock === 0) {
+                const nombre = document.getElementById('nombre').value.trim();
+                const puesto = document.getElementById('puesto').value.trim();
+                
+                if (!nombre || !puesto) {
+                    alert('Por favor completa tu nombre y puesto antes de continuar.');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function saveCurrentBlockResponses() {
+            const currentBlockElement = document.getElementById('block' + currentBlock);
+            if (!currentBlockElement) return;
+            
+            const inputs = currentBlockElement.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    responses[input.id] = input.checked;
+                } else if (input.type === 'radio') {
+                    if (input.checked) {
+                        responses[input.name] = input.value;
+                    }
+                } else {
+                    responses[input.id] = input.value;
+                }
+            });
+        }
+
+        function selectScale(element, fieldName) {
+            // Remover selección anterior
+            const siblings = element.parentNode.querySelectorAll('.scale-item');
+            siblings.forEach(sibling => sibling.classList.remove('selected'));
+            
+            // Seleccionar actual
+            element.classList.add('selected');
+            
+            // Guardar valor
+            const hiddenInput = document.getElementById(fieldName + '_valor');
+            if (hiddenInput) {
+                hiddenInput.value = element.dataset.value;
+            }
+        }
+
+        function generatePDFReport() {
+            saveCurrentBlockResponses();
+            
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Configuración de colores y fuentes
+            const primaryColor = [220, 20, 60]; // #dc143c
+            const secondaryColor = [102, 102, 102]; // #666
+            const lightGray = [248, 249, 250]; // #f8f9fa
+            
+            let yPosition = 20;
+            const pageWidth = 210;
+            const margin = 20;
+            const contentWidth = pageWidth - (margin * 2);
+            
+            // Función para agregar nueva página si es necesario
+            function checkPageBreak(requiredSpace = 20) {
+                if (yPosition + requiredSpace > 280) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+            }
+            
+            // Función para texto con wrap
+            function addWrappedText(text, x, y, maxWidth, fontSize = 10) {
+                doc.setFontSize(fontSize);
+                const lines = doc.splitTextToSize(text, maxWidth);
+                doc.text(lines, x, y);
+                return lines.length * (fontSize * 0.4);
+            }
+            
+            // Header
+            doc.setFillColor(...primaryColor);
+            doc.rect(0, 0, pageWidth, 35, 'F');
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(24);
+            doc.setFont('helvetica', 'bold');
+            doc.text('XPRESS INTERNACIONAL', margin, 20);
+            
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'normal');
+            doc.text('Entrevista - Área de Atención al Cliente', margin, 28);
+            
+            yPosition = 50;
+            doc.setTextColor(0, 0, 0);
+            
+            // Información del entrevistado
+            checkPageBreak(30);
+            doc.setFillColor(...lightGray);
+            doc.rect(margin, yPosition - 5, contentWidth, 25, 'F');
+            
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...primaryColor);
+            doc.text('INFORMACIÓN DEL ENTREVISTADO', margin + 5, yPosition + 5);
+            
+            yPosition += 15;
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'normal');
+            
+            doc.text(`Nombre: ${responses.nombre || 'No especificado'}`, margin + 5, yPosition);
+            yPosition += 6;
+            doc.text(`Puesto: ${responses.puesto || 'No especificado'}`, margin + 5, yPosition);
+            yPosition += 15;
+            
+            // Bloque 1: Mapeo de Operaciones
+            checkPageBreak(40);
+            doc.setFillColor(...lightGray);
+            doc.rect(margin, yPosition - 5, contentWidth, 15, 'F');
+            
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...primaryColor);
+            doc.text('BLOQUE 1: MAPEO DE OPERACIONES ACTUALES', margin + 5, yPosition + 5);
+            
+            yPosition += 20;
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'normal');
+            
+            if (responses.flujo_atencion) {
+                doc.setFont('helvetica', 'bold');
+                doc.text('Flujo de Atención:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const flowHeight = addWrappedText(responses.flujo_atencion, margin, yPosition, contentWidth - 10);
+                yPosition += flowHeight + 8;
+            }
+            
+            if (responses.info_faltante) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Información faltante durante la atención:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const infoHeight = addWrappedText(responses.info_faltante, margin, yPosition, contentWidth - 10);
+                yPosition += infoHeight + 8;
+            }
+            
+            if (responses.registro_acordado) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Registro de acuerdos con cliente:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const regHeight = addWrappedText(responses.registro_acordado, margin, yPosition, contentWidth - 10);
+                yPosition += regHeight + 8;
+            }
+            
+            if (responses.otros_intervinientes) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Otros que intervienen en la solución:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const otrosHeight = addWrappedText(responses.otros_intervinientes, margin, yPosition, contentWidth - 10);
+                yPosition += otrosHeight + 8;
+            }
+            
+            // Canales de comunicación
+            checkPageBreak(40);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Canales de Comunicación:', margin, yPosition);
+            yPosition += 8;
+            doc.setFont('helvetica', 'normal');
+            
+            if (responses.whatsapp_tiempo || responses.whatsapp_volumen) {
+                doc.text(`WhatsApp: ${responses.whatsapp_tiempo || '0'}% del tiempo, ${responses.whatsapp_volumen || '0'} consultas diarias`, margin + 5, yPosition);
+                yPosition += 6;
+            }
+            if (responses.telefono_tiempo || responses.telefono_volumen) {
+                doc.text(`Teléfono: ${responses.telefono_tiempo || '0'}% del tiempo, ${responses.telefono_volumen || '0'} llamadas diarias`, margin + 5, yPosition);
+                yPosition += 6;
+            }
+            if (responses.email_tiempo || responses.email_volumen) {
+                doc.text(`Email: ${responses.email_tiempo || '0'}% del tiempo, ${responses.email_volumen || '0'} correos diarios`, margin + 5, yPosition);
+                yPosition += 6;
+            }
+            if (responses.otro_canal && (responses.otro_tiempo || responses.otro_volumen)) {
+                doc.text(`${responses.otro_canal}: ${responses.otro_tiempo || '0'}% del tiempo, ${responses.otro_volumen || '0'} cantidad diaria`, margin + 5, yPosition);
+                yPosition += 6;
+            }
+            yPosition += 10;
+            
+            // Bloque 2: Herramientas y Dolores Críticos
+            checkPageBreak(40);
+            doc.setFillColor(...lightGray);
+            doc.rect(margin, yPosition - 5, contentWidth, 15, 'F');
+            
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...primaryColor);
+            doc.text('BLOQUE 2: HERRAMIENTAS Y DOLORES CRÍTICOS', margin + 5, yPosition + 5);
+            
+            yPosition += 20;
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'normal');
+            
+            if (responses.limitaciones_whatsapp) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Limitaciones de WhatsApp:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const limHeight = addWrappedText(responses.limitaciones_whatsapp, margin, yPosition, contentWidth - 10);
+                yPosition += limHeight + 8;
+            }
+            
+            if (responses.fuera_horario) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Gestión fuera de horario laboral:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const horarioHeight = addWrappedText(responses.fuera_horario, margin, yPosition, contentWidth - 10);
+                yPosition += horarioHeight + 8;
+            }
+            
+            if (responses.perdida_historiales) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Problemas con pérdida de historiales:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const histHeight = addWrappedText(responses.perdida_historiales, margin, yPosition, contentWidth - 10);
+                yPosition += histHeight + 8;
+            }
+            
+            if (responses.coordinacion_asesores) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Coordinación entre asesores:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const coordHeight = addWrappedText(responses.coordinacion_asesores, margin, yPosition, contentWidth - 10);
+                yPosition += coordHeight + 8;
+            }
+            
+            if (responses.uso_excel) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Uso de Excel:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const excelHeight = addWrappedText(responses.uso_excel, margin, yPosition, contentWidth - 10);
+                yPosition += excelHeight + 8;
+            }
+            
+            if (responses.tiempo_traslado) {
+                checkPageBreak(15);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Tiempo dedicado a trasladar datos:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const tiempos = {
+                    'menos_30min': 'Menos de 30 minutos al día',
+                    '30_60min': '30-60 minutos al día',
+                    '1_2horas': '1-2 horas al día',
+                    'mas_2horas': 'Más de 2 horas al día'
+                };
+                doc.text(tiempos[responses.tiempo_traslado] || responses.tiempo_traslado, margin, yPosition);
+                yPosition += 10;
+            }
+            
+            // Frustraciones
+            if (responses.frustracion1 || responses.frustracion2 || responses.frustracion3) {
+                checkPageBreak(30);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Frustraciones Operativas:', margin, yPosition);
+                yPosition += 8;
+                
+                if (responses.frustracion1) {
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('1.', margin + 5, yPosition);
+                    doc.setFont('helvetica', 'normal');
+                    const frust1Height = addWrappedText(responses.frustracion1, margin + 10, yPosition, contentWidth - 15);
+                    yPosition += frust1Height + 3;
+                    if (responses.impacto1) {
+                        doc.setFont('helvetica', 'italic');
+                        doc.text('Impacto en cliente:', margin + 10, yPosition);
+                        const imp1Height = addWrappedText(responses.impacto1, margin + 45, yPosition, contentWidth - 50);
+                        yPosition += Math.max(imp1Height, 4) + 2;
+                    }
+                    if (responses.tiempo1) {
+                        doc.setFont('helvetica', 'italic');
+                        doc.text(`Tiempo estimado: ${responses.tiempo1}`, margin + 10, yPosition);
+                        yPosition += 6;
+                    }
+                    yPosition += 4;
+                }
+                
+                if (responses.frustracion2) {
+                    checkPageBreak(20);
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('2.', margin + 5, yPosition);
+                    doc.setFont('helvetica', 'normal');
+                    const frust2Height = addWrappedText(responses.frustracion2, margin + 10, yPosition, contentWidth - 15);
+                    yPosition += frust2Height + 3;
+                    if (responses.impacto2) {
+                        doc.setFont('helvetica', 'italic');
+                        doc.text('Impacto en cliente:', margin + 10, yPosition);
+                        const imp2Height = addWrappedText(responses.impacto2, margin + 45, yPosition, contentWidth - 50);
+                        yPosition += Math.max(imp2Height, 4) + 2;
+                    }
+                    if (responses.tiempo2) {
+                        doc.setFont('helvetica', 'italic');
+                        doc.text(`Tiempo estimado: ${responses.tiempo2}`, margin + 10, yPosition);
+                        yPosition += 6;
+                    }
+                    yPosition += 4;
+                }
+                
+                if (responses.frustracion3) {
+                    checkPageBreak(20);
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('3.', margin + 5, yPosition);
+                    doc.setFont('helvetica', 'normal');
+                    const frust3Height = addWrappedText(responses.frustracion3, margin + 10, yPosition, contentWidth - 15);
+                    yPosition += frust3Height + 3;
+                    if (responses.impacto3) {
+                        doc.setFont('helvetica', 'italic');
+                        doc.text('Impacto en cliente:', margin + 10, yPosition);
+                        const imp3Height = addWrappedText(responses.impacto3, margin + 45, yPosition, contentWidth - 50);
+                        yPosition += Math.max(imp3Height, 4) + 2;
+                    }
+                    if (responses.tiempo3) {
+                        doc.setFont('helvetica', 'italic');
+                        doc.text(`Tiempo estimado: ${responses.tiempo3}`, margin + 10, yPosition);
+                        yPosition += 6;
+                    }
+                    yPosition += 4;
+                }
+            }
+            
+            // Bloque 3: Necesidades de Visibilidad
+            checkPageBreak(40);
+            doc.setFillColor(...lightGray);
+            doc.rect(margin, yPosition - 5, contentWidth, 15, 'F');
+            
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...primaryColor);
+            doc.text('BLOQUE 3: NECESIDADES DE VISIBILIDAD Y CONTROL', margin + 5, yPosition + 5);
+            
+            yPosition += 20;
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'normal');
+            
+            // Información crítica deseada
+            const infoDeseada = [];
+            if (responses.historial_completo) infoDeseada.push('Historial completo de interacciones');
+            if (responses.estado_envios) infoDeseada.push('Estado de envíos en tiempo real');
+            if (responses.tiempos_respuesta) infoDeseada.push('Tiempos de respuesta por asesor');
+            if (responses.alertas_clientes) infoDeseada.push('Alertas de clientes insatisfechos');
+            if (responses.otro_dato) infoDeseada.push(responses.otro_dato);
+            
+            if (infoDeseada.length > 0) {
+                doc.setFont('helvetica', 'bold');
+                doc.text('Información crítica deseada:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                infoDeseada.forEach(item => {
+                    doc.text(`• ${item}`, margin + 5, yPosition);
+                    yPosition += 5;
+                });
+                yPosition += 5;
+            }
+            
+            // Funcionalidades de control
+            const funcionalidades = [];
+            if (responses.asignacion_auto) funcionalidades.push('Asignación automática de conversaciones');
+            if (responses.recordatorios) funcionalidades.push('Recordatorios de seguimientos pendientes');
+            if (responses.registro_auto) funcionalidades.push('Registro automático de chats');
+            if (responses.reportes_productividad) funcionalidades.push('Reportes de productividad');
+            if (responses.integracion_envios) funcionalidades.push('Integración con sistema de envíos');
+            
+            if (funcionalidades.length > 0) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Funcionalidades de control deseadas:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                funcionalidades.forEach(item => {
+                    doc.text(`• ${item}`, margin + 5, yPosition);
+                    yPosition += 5;
+                });
+                yPosition += 10;
+            }
+            
+            // Bloque 4: Oportunidades con IA
+            checkPageBreak(40);
+            doc.setFillColor(...lightGray);
+            doc.rect(margin, yPosition - 5, contentWidth, 15, 'F');
+            
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...primaryColor);
+            doc.text('BLOQUE 4: OPORTUNIDADES CON IA Y WHATSAPP BUSINESS', margin + 5, yPosition + 5);
+            
+            yPosition += 20;
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'normal');
+            
+            if (responses.automatizacion_ideal) {
+                doc.setFont('helvetica', 'bold');
+                doc.text('Automatización ideal:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const autoHeight = addWrappedText(responses.automatizacion_ideal, margin, yPosition, contentWidth - 10);
+                yPosition += autoHeight + 10;
+            }
+            
+            // Impacto esperado
+            checkPageBreak(25);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Impacto esperado de funcionalidades:', margin, yPosition);
+            yPosition += 8;
+            doc.setFont('helvetica', 'normal');
+            
+            if (responses.etiquetado) {
+                doc.text(`• Etiquetado de chats: ${responses.etiquetado.charAt(0).toUpperCase() + responses.etiquetado.slice(1)}`, margin + 5, yPosition);
+                yPosition += 5;
+            }
+            if (responses.respuestas) {
+                doc.text(`• Respuestas predefinidas: ${responses.respuestas.charAt(0).toUpperCase() + responses.respuestas.slice(1)}`, margin + 5, yPosition);
+                yPosition += 5;
+            }
+            if (responses.historial) {
+                doc.text(`• Historial centralizado: ${responses.historial.charAt(0).toUpperCase() + responses.historial.slice(1)}`, margin + 5, yPosition);
+                yPosition += 5;
+            }
+            if (responses.limites) {
+                doc.text(`• Límites de horario: ${responses.limites.charAt(0).toUpperCase() + responses.limites.slice(1)}`, margin + 5, yPosition);
+                yPosition += 5;
+            }
+            yPosition += 10;
+            
+            // Bloque 5: Factibilidad y Capacitación
+            checkPageBreak(40);
+            doc.setFillColor(...lightGray);
+            doc.rect(margin, yPosition - 5, contentWidth, 15, 'F');
+            
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...primaryColor);
+            doc.text('BLOQUE 5: FACTIBILIDAD Y CAPACITACIÓN', margin + 5, yPosition + 5);
+            
+            yPosition += 20;
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'normal');
+            
+            if (responses.comodidad_valor) {
+                doc.setFont('helvetica', 'bold');
+                doc.text(`Comodidad con nuevas herramientas: ${responses.comodidad_valor}/10`, margin, yPosition);
+                yPosition += 8;
+            }
+            
+            // Formatos de capacitación
+            const capacitacion = [];
+            if (responses.videos_cortos) capacitacion.push('Videos cortos prácticos');
+            if (responses.guias_visuales) capacitacion.push('Guías visuales paso a paso');
+            if (responses.casos_reales) capacitacion.push('Sesiones con casos reales');
+            if (responses.acompanamiento) capacitacion.push('Acompañamiento personalizado');
+            
+            if (capacitacion.length > 0) {
+                doc.setFont('helvetica', 'bold');
+                doc.text('Formatos de capacitación preferidos:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                capacitacion.forEach(item => {
+                    doc.text(`• ${item}`, margin + 5, yPosition);
+                    yPosition += 5;
+                });
+                yPosition += 10;
+            }
+            
+            // Bloque 6: Cierre Operativo
+            checkPageBreak(40);
+            doc.setFillColor(...lightGray);
+            doc.rect(margin, yPosition - 5, contentWidth, 15, 'F');
+            
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...primaryColor);
+            doc.text('BLOQUE 6: CIERRE OPERATIVO', margin + 5, yPosition + 5);
+            
+            yPosition += 20;
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'normal');
+            
+            if (responses.factor_critico) {
+                doc.setFont('helvetica', 'bold');
+                doc.text('Factor crítico de éxito:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const factorHeight = addWrappedText(responses.factor_critico, margin, yPosition, contentWidth - 10);
+                yPosition += factorHeight + 8;
+            }
+            
+            if (responses.mensaje_liderazgo) {
+                checkPageBreak(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text('Mensaje para liderazgo:', margin, yPosition);
+                yPosition += 6;
+                doc.setFont('helvetica', 'normal');
+                const mensajeHeight = addWrappedText(responses.mensaje_liderazgo, margin, yPosition, contentWidth - 10);
+                yPosition += mensajeHeight + 10;
+            }
+            
+            // Footer con fecha
+            checkPageBreak(20);
+            doc.setFillColor(...primaryColor);
+            doc.rect(0, yPosition + 10, pageWidth, 20, 'F');
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(9);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Fecha de entrevista: ${new Date().toLocaleDateString('es-MX')} - ${new Date().toLocaleTimeString('es-MX')}`, margin, yPosition + 20);
+            
+            // Generar y descargar PDF
+            const fileName = `Entrevista_${responses.nombre?.replace(/\s+/g, '_') || 'Anonimo'}_${new Date().toISOString().split('T')[0]}.pdf`;
+            doc.save(fileName);
+            
+            // Mostrar mensaje de éxito
+            document.getElementById('successMessage').style.display = 'block';
+        }
+
+        function restartSurvey() {
+            if (confirm('¿Estás seguro de que quieres comenzar una nueva entrevista? Se perderán todas las respuestas actuales.')) {
+                responses = {};
+                currentBlock = 0;
+                
+                // Limpiar todos los campos
+                const inputs = document.querySelectorAll('input, textarea, select');
+                inputs.forEach(input => {
+                    if (input.type === 'checkbox' || input.type === 'radio') {
+                        input.checked = false;
+                    } else {
+                        input.value = '';
+                    }
+                });
+                
+                // Remover selecciones de escala
+                const scaleItems = document.querySelectorAll('.scale-item');
+                scaleItems.forEach(item => item.classList.remove('selected'));
+                
+                // Ocultar mensaje de éxito
+                document.getElementById('successMessage').style.display = 'none';
+                
+                showBlock(0);
+            }
+        }
+
+        // Event listeners para radio buttons personalizados
+        document.addEventListener('DOMContentLoaded', function() {
+            const radioItems = document.querySelectorAll('.radio-item');
+            radioItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const radio = this.querySelector('input[type="radio"]');
+                    if (radio) {
+                        // Desmarcar otros radios del mismo grupo
+                        const groupName = radio.name;
+                        const sameGroup = document.querySelectorAll(`input[name="${groupName}"]`);
+                        sameGroup.forEach(r => {
+                            r.closest('.radio-item').querySelector('label').style.background = '';
+                            r.closest('.radio-item').querySelector('label').style.color = '';
+                        });
+                        
+                        // Marcar este radio
+                        radio.checked = true;
+                        this.querySelector('label').style.background = '#dc143c';
+                        this.querySelector('label').style.color = 'white';
+                    }
+                });
+            });
+            
+            // Inicializar vista
+            showBlock(0);
+        });
+
+        // Guardar automáticamente cada 30 segundos
+        setInterval(saveCurrentBlockResponses, 30000);
+        
+        // Guardar antes de salir de la página
+        window.addEventListener('beforeunload', function() {
+            saveCurrentBlockResponses();
+        });
+    </script>
+</body>
+</html>
